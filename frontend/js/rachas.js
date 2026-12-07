@@ -1,6 +1,6 @@
 import { api } from './api.js';
 import {
-  criar, descreverLimite, formatarData, mostrarAviso, plural, q, ROTULO_STATUS, ROTULO_TIPO,
+  criar, formatarData, mostrarAviso, plural, q, ROTULO_STATUS, ROTULO_TIPO,
 } from './ui.js';
 
 const el = {
@@ -50,27 +50,45 @@ function desenharProximo() {
     return;
   }
 
+  const limites = [];
+  if (racha.limite_pontos) limites.push(`${racha.limite_pontos} pts`);
+  if (racha.limite_minutos) limites.push(`${racha.limite_minutos} min`);
+  const limite = limites.length ? limites.join(' ou ') : 'Sem limite';
+
   el.proximoConteudo.replaceChildren(
     criar('div', { className: 'proximo__linha' }, [
-      criar('div', {}, [
-        criar('p', {
-          className: 'proximo__data',
-          textContent: `${formatarData(racha.data, true)}${racha.hora ? ` · ${racha.hora}` : ''}`,
-        }),
+      criar('div', { className: 'proximo__principal' }, [
         criar('p', { className: 'proximo__local', textContent: racha.local }),
         criar('div', { className: 'proximo__meta meta' }, [
           itemMeta(ROTULO_TIPO[racha.tipo]),
           statusTexto(racha.status),
-          itemMeta(plural(racha.convocados, 'convocado', 'convocados')),
-          ...(descreverLimite(racha) ? [itemMeta(descreverLimite(racha))] : []),
         ]),
       ]),
-      criar('div', { className: 'proximo__acoes' }, [
-        criar('a', {
-          className: 'botao botao--claro',
-          href: `racha.html?id=${racha.id}`,
-          textContent: 'Abrir racha',
-        }),
+      criar('div', { className: 'proximo__lado' }, [
+        criar('div', { className: 'proximo__blocos' }, [
+          criar('div', { className: 'proximo__bloco' }, [
+            criar('span', { className: 'proximo__rotulo', textContent: 'Data' }),
+            criar('strong', {
+              className: 'proximo__valor',
+              textContent: `${formatarData(racha.data)}${racha.hora ? ` · ${racha.hora}` : ''}`,
+            }),
+          ]),
+          criar('div', { className: 'proximo__bloco' }, [
+            criar('span', { className: 'proximo__rotulo', textContent: 'Limite' }),
+            criar('strong', { className: 'proximo__valor', textContent: limite }),
+          ]),
+          criar('div', { className: 'proximo__bloco' }, [
+            criar('span', { className: 'proximo__rotulo', textContent: 'Convocados' }),
+            criar('strong', { className: 'proximo__valor', textContent: String(racha.convocados) }),
+          ]),
+        ]),
+        criar('div', { className: 'proximo__acoes' }, [
+          criar('a', {
+            className: 'botao botao--claro',
+            href: `racha.html?id=${racha.id}`,
+            textContent: 'Abrir racha',
+          }),
+        ]),
       ]),
     ]),
   );

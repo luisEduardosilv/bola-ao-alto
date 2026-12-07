@@ -491,24 +491,45 @@ main {
 .proximo__linha {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: var(--esp-4);
+}
+.proximo__principal { flex: 1 1 auto; min-width: 0; }
+.proximo__lado {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--esp-3);
+  flex: none;
+}
+.proximo__blocos { display: flex; align-items: flex-start; gap: var(--esp-4); }
+.proximo__bloco { display: flex; flex-direction: column; gap: 0.15rem; }
+.proximo__bloco + .proximo__bloco {
+  border-left: 1px solid var(--linha);
+  padding-left: var(--esp-4);
+}
+.proximo__rotulo {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+}
+.proximo__valor {
+  font-family: var(--fonte-titulo);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--tinta);
+  white-space: nowrap;
 }
 .proximo__local {
   font-family: var(--fonte-titulo);
   font-size: clamp(1.3rem, 2.8vw, 1.8rem);
   font-weight: 700;
 }
-.proximo__data {
-  font-size: 0.76rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ambar);
-}
 .proximo__meta { margin-top: 0.45rem; }
-.proximo__acoes { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.proximo__acoes { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: flex-end; }
 
 .proximo--esqueleto {
   min-height: 8.5rem;
@@ -928,6 +949,16 @@ main {
   .topo--menu-aberto .menu { display: block; }
   .menu__lista { flex-direction: column; align-items: stretch; gap: 0.1rem; }
   .menu__link { padding: 0.6rem 0.5rem; border-bottom: 1px solid var(--linha); }
+  .proximo__lado { width: 100%; align-items: flex-start; }
+  .proximo__blocos {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 0.9fr);
+    gap: var(--esp-3);
+  }
+  .proximo__bloco + .proximo__bloco { padding-left: var(--esp-3); }
+  .proximo__valor { white-space: normal; font-size: 1rem; }
+  .proximo__acoes { justify-content: flex-start; }
 }
 
 @media (max-width: 560px) {
