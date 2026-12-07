@@ -76,6 +76,7 @@ pulso discreto e sem gradiente; se a chamada falhar, o esqueleto dá lugar a uma
 | Back-end | Node.js 22.13+, Express 5, `cors`, `express.json()` |
 | Banco | SQLite pelo módulo nativo `node:sqlite` (`DatabaseSync`) — arquivo `backend/data/racha.db` |
 | Desenvolvimento | `npm`, `nodemon` |
+| Tipografia | Barlow Condensed (SIL OFL 1.1), auto-hospedada em `frontend/fonts/` |
 | Qualidade | axe-core 4.10.2, checagem de sintaxe com `node --check` |
 
 ## Como executar

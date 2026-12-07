@@ -1,3 +1,19 @@
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/barlow-condensed-600.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/barlow-condensed-700.woff2') format('woff2');
+}
+
 :root {
   color-scheme: dark;
 
@@ -40,6 +56,7 @@
   --scrim: rgba(3, 4, 6, 0.82);
 
   --fonte: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --fonte-titulo: "Barlow Condensed", var(--fonte);
   --largura: 1180px;
   --esp-1: 0.25rem;
   --esp-2: 0.5rem;
@@ -121,13 +138,14 @@ html {
 
 h1, h2, h3 {
   margin: 0;
+  font-family: var(--fonte-titulo);
   line-height: 1.05;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
-h1 { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 800; }
-h2 { font-size: clamp(1.2rem, 2.6vw, 1.55rem); font-weight: 800; }
-h3 { font-size: 1.05rem; font-weight: 700; }
+h1 { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 700; }
+h2 { font-size: clamp(1.2rem, 2.6vw, 1.55rem); font-weight: 700; }
+h3 { font-size: 1.05rem; font-weight: 600; }
 
 p { margin: 0; }
 ul, ol, dl, dd { margin: 0; padding: 0; }
@@ -202,9 +220,10 @@ input[type="range"] { accent-color: var(--vermelho); width: 100%; }
 }
 
 .marca__nome {
-  font-size: 1.25rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-family: var(--fonte-titulo);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   text-transform: lowercase;
   white-space: nowrap;
 }
@@ -476,7 +495,11 @@ main {
   justify-content: space-between;
   gap: var(--esp-4);
 }
-.proximo__local { font-size: clamp(1.3rem, 2.8vw, 1.8rem); font-weight: 800; }
+.proximo__local {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.3rem, 2.8vw, 1.8rem);
+  font-weight: 700;
+}
 .proximo__data {
   font-size: 0.76rem;
   font-weight: 800;
@@ -510,7 +533,7 @@ main {
   padding: var(--esp-6) var(--esp-5);
   background: var(--superficie);
 }
-.estado-vazio__titulo { position: relative; z-index: 1; font-size: 1.05rem; font-weight: 800; }
+.estado-vazio__titulo { position: relative; z-index: 1; font-family: var(--fonte-titulo); font-size: 1.15rem; font-weight: 600; }
 .estado-vazio__texto { position: relative; z-index: 1; font-size: 0.88rem; color: var(--tinta-2); max-width: 46ch; }
 .estado-vazio .botao { position: relative; z-index: 1; }
 .estado-vazio__quadra {
@@ -554,12 +577,14 @@ main {
 .placar__time { display: flex; flex-direction: column; gap: 0.1rem; }
 .placar__time--b { text-align: right; align-items: flex-end; }
 .placar__rotulo {
-  font-size: 0.7rem; font-weight: 800; letter-spacing: 0.14em;
+  font-family: var(--fonte-titulo);
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em;
   text-transform: uppercase; color: var(--tinta-3);
 }
 .placar__pontos {
+  font-family: var(--fonte-titulo);
   font-size: clamp(2.2rem, 5.5vw, 3.2rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;
   color: var(--ambar);
@@ -608,7 +633,7 @@ main {
   border-bottom: 1px solid var(--linha);
   background: var(--superficie-2);
 }
-.time__nome { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.time__nome { font-family: var(--fonte-titulo); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
 .time--a .time__nome { color: var(--vermelho-claro); }
 .time--b .time__nome { color: var(--azul-claro); }
 .time__soma { font-size: 0.74rem; color: var(--tinta-3); font-weight: 600; }
