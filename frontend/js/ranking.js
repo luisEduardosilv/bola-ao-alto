@@ -4,6 +4,7 @@ import { ORDEM_POSICAO, ROTULO_POSICAO, criar, mostrarAviso, plural, q } from '.
 const el = {
   corpo: q('#corpo-ranking'),
   tabela: q('.tabela'),
+  mobile: q('#ranking-mobile'),
   resumo: q('#resumo-ranking'),
   aviso: q('#aviso'),
   cabecalho: q('thead'),
@@ -47,6 +48,40 @@ function linha(jogador, posicao) {
   ]);
 }
 
+function linhaMobile(jogador, posicao) {
+  return criar('li', { className: 'ranking-mobile__item' }, [
+    criar('div', { className: 'ranking-mobile__topo' }, [
+      criar('span', { className: 'ranking-mobile__posicao', textContent: String(posicao) }),
+      criar('span', { className: 'ranking-mobile__jogador' }, [
+        criar('span', { className: 'ranking-mobile__numero', textContent: `#${jogador.numero ?? '—'}` }),
+        criar('span', { className: 'tabela__nome', textContent: jogador.nome }),
+      ]),
+      criar('span', {
+        className: 'ranking-mobile__funcao',
+        textContent: ROTULO_POSICAO[jogador.posicoes[0]] ?? '—',
+      }),
+    ]),
+    criar('dl', { className: 'ranking-mobile__stats' }, [
+      criar('div', {}, [
+        criar('dt', { textContent: 'PTS' }),
+        criar('dd', { textContent: String(jogador.pontos) }),
+      ]),
+      criar('div', {}, [
+        criar('dt', { textContent: 'AST' }),
+        criar('dd', { textContent: String(jogador.assistencias) }),
+      ]),
+      criar('div', {}, [
+        criar('dt', { textContent: 'TOC' }),
+        criar('dd', { textContent: String(jogador.tocos) }),
+      ]),
+      criar('div', {}, [
+        criar('dt', { textContent: 'FG%' }),
+        criar('dd', { textContent: percentual(jogador.aproveitamento) }),
+      ]),
+    ]),
+  ]);
+}
+
 function comparar(a, b) {
   const fator = estado.direcao === 'asc' ? 1 : -1;
 
@@ -68,6 +103,15 @@ function comparar(a, b) {
   }
 
   return (valorA - valorB) * fator;
+}
+
+function desenharRankingMobile(jogadores) {
+  const itens = jogadores.length
+    ? jogadores.map((jogador, indice) => linhaMobile(jogador, indice + 1))
+    : [criar('li', { className: 'ranking-mobile__vazio', textContent: 'Nenhum lance registrado ainda.' })];
+
+  el.mobile.replaceChildren(...itens);
+  el.mobile.setAttribute('aria-busy', 'false');
 }
 
 function desenhar() {
@@ -93,6 +137,7 @@ function desenhar() {
     th.setAttribute('aria-sort', coluna === estado.coluna ? direcao : 'none');
   });
   el.tabela?.setAttribute('aria-busy', 'false');
+  desenharRankingMobile(jogadores);
 }
 
 function mostrarErroTabela(mensagem) {
@@ -101,6 +146,8 @@ function mostrarErroTabela(mensagem) {
       criar('td', { className: 'tabela__vazio', colspan: '11', textContent: mensagem }),
     ]),
   );
+  el.mobile.replaceChildren(criar('li', { className: 'ranking-mobile__vazio', textContent: mensagem }));
+  el.mobile.setAttribute('aria-busy', 'false');
   el.tabela?.setAttribute('aria-busy', 'false');
 }
 
