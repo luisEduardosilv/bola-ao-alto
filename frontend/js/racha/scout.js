@@ -19,12 +19,16 @@ function acoesDoJogador(jogador, ctx) {
     });
 
   return criar('div', { className: 'acoes-scout' }, [
-    botao(`+${fora}`, { tipo: 'arremesso', acertou: '1', arremesso: 'fora' }, 'acao--cesta'),
-    botao(`+${dentro}`, { tipo: 'arremesso', acertou: '1', arremesso: 'dentro' }, 'acao--cesta'),
-    botao(`✕${fora}`, { tipo: 'arremesso', acertou: '0', arremesso: 'fora' }, 'acao--erro'),
-    botao(`✕${dentro}`, { tipo: 'arremesso', acertou: '0', arremesso: 'dentro' }, 'acao--erro'),
-    botao('AST', { tipo: 'assistencia' }, 'acao--extra'),
-    botao('TOC', { tipo: 'toco' }, 'acao--extra'),
+    criar('div', { className: 'acoes-scout__grupo' }, [
+      botao(`+${fora}`, { tipo: 'arremesso', acertou: '1', arremesso: 'fora' }, 'acao--cesta'),
+      botao(`+${dentro}`, { tipo: 'arremesso', acertou: '1', arremesso: 'dentro' }, 'acao--cesta'),
+      botao(`✕${fora}`, { tipo: 'arremesso', acertou: '0', arremesso: 'fora' }, 'acao--erro'),
+      botao(`✕${dentro}`, { tipo: 'arremesso', acertou: '0', arremesso: 'dentro' }, 'acao--erro'),
+    ]),
+    criar('div', { className: 'acoes-scout__grupo acoes-scout__grupo--extra' }, [
+      botao('AST', { tipo: 'assistencia' }, 'acao--extra'),
+      botao('TOC', { tipo: 'toco' }, 'acao--extra'),
+    ]),
   ]);
 }
 

@@ -686,6 +686,8 @@ main {
 .jogador-linha__numeros { font-size: 0.74rem; color: var(--tinta-3); font-weight: 600; font-variant-numeric: tabular-nums; }
 
 .acoes-scout { display: flex; flex-wrap: wrap; gap: 0.25rem; justify-content: flex-end; }
+.acoes-scout__grupo { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.acoes-scout__grupo--extra { border-left: 1px solid var(--linha); padding-left: 0.35rem; }
 
 .acao {
   min-width: 2.4rem;
@@ -698,13 +700,13 @@ main {
   cursor: pointer;
   transition: background-color 0.12s, border-color 0.12s, color 0.12s;
 }
-.acao:hover { border-color: var(--tinta-3); color: var(--tinta); }
-.acao--cesta { color: var(--verde); border-color: var(--cesta-borda); background: var(--cesta-fundo); }
-.acao--cesta:hover { background: var(--cesta-fundo-hover); }
-.acao--erro { color: var(--erro-cor); border-color: var(--erro-borda); background: var(--erro-fundo); }
-.acao--erro:hover { background: var(--erro-fundo-hover); }
-.acao--extra { color: var(--azul-claro); border-color: var(--extra-borda); background: var(--extra-fundo); }
-.acao--extra:hover { background: var(--extra-fundo-hover); }
+.acao:hover { border-color: var(--tinta-3); color: var(--tinta); background: var(--superficie-3); }
+.acao--cesta { color: var(--verde); border-color: var(--cesta-borda); }
+.acao--cesta:hover { border-color: var(--verde); color: var(--verde); }
+.acao--erro { color: var(--erro-cor); border-color: var(--erro-borda); }
+.acao--erro:hover { border-color: var(--erro-cor); color: var(--erro-cor); }
+.acao--extra { color: var(--azul-claro); border-color: var(--extra-borda); }
+.acao--extra:hover { border-color: var(--azul-claro); color: var(--azul-claro); }
 .acao:disabled { opacity: 0.3; cursor: not-allowed; }
 
 .feed {
