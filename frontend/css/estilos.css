@@ -108,6 +108,17 @@ body {
   background: var(--fundo);
 }
 
+html {
+  scrollbar-color: var(--linha-forte) transparent;
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--linha-forte); }
+::-webkit-scrollbar-thumb:hover { background: var(--tinta-3); }
+::-webkit-scrollbar-corner { background: transparent; }
+
 h1, h2, h3 {
   margin: 0;
   line-height: 1.05;
