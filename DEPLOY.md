@@ -13,7 +13,9 @@ usando `/api`; em produção, usa o domínio do Railway.
 1. Crie uma conta em <https://railway.com> usando o login do GitHub.
 2. **New Project → Deploy from GitHub repo** e escolha `luisEduardosilv/bola-ao-alto`.
 3. O Railway detecta o `Dockerfile` na raiz. Se pedir, confirme o builder **Dockerfile**.
-4. No serviço, vá em **Settings → Volumes → New Volume** e monte em **`/data`**.
+4. No projeto, abra o **Command Palette** (`Ctrl/Cmd+K`) ou clique com o botão direito no canvas e
+   escolha criar um volume; selecione o serviço e use o mount path **`/data`**. Em algumas versões
+   da interface ele também aparece em **Settings → Volumes**.
 5. Em **Variables**, adicione:
 
    | Variável | Valor |
