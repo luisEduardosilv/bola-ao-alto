@@ -96,6 +96,62 @@
       <div class="time time--b" id="time-b"></div>
     </section>
 
+    <section class="mapa" id="mapa" aria-labelledby="titulo-mapa" hidden>
+      <h2 class="painel__titulo" id="titulo-mapa">Mapa de arremessos</h2>
+
+      <svg class="mapa__definicao" aria-hidden="true" focusable="false">
+        <symbol id="quadra-mapa" viewBox="0 0 280 220">
+          <g fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke">
+            <rect x="1" y="1" width="278" height="218" />
+            <path d="M 90 1 V 80 H 190 V 1" />
+            <circle cx="140" cy="80" r="30" />
+            <circle cx="140" cy="30" r="7" />
+            <path d="M 122 18 H 158" />
+            <path d="M 30 1 V 50 A 110 110 0 0 0 250 50 V 1" />
+            <circle cx="140" cy="219" r="34" />
+          </g>
+        </symbol>
+      </svg>
+
+      <div class="mapa__times">
+        <figure class="mapa__time mapa__time--a">
+          <figcaption class="mapa__nome-time">Time A</figcaption>
+          <svg class="mapa__quadra" viewBox="0 0 280 220" aria-hidden="true" focusable="false">
+            <use href="#quadra-mapa"></use>
+          </svg>
+          <div class="mapa__stats" aria-hidden="true">
+            <div class="mapa__zona">
+              <span class="mapa__rotulo">Dentro</span>
+              <strong class="mapa__valor" id="mapa-a-dentro">0/0</strong>
+            </div>
+            <div class="mapa__zona">
+              <span class="mapa__rotulo">Fora</span>
+              <strong class="mapa__valor" id="mapa-a-fora">0/0</strong>
+            </div>
+          </div>
+          <p class="rotulo-oculto" id="mapa-a-resumo">Time A: nenhum arremesso.</p>
+        </figure>
+
+        <figure class="mapa__time mapa__time--b">
+          <figcaption class="mapa__nome-time">Time B</figcaption>
+          <svg class="mapa__quadra" viewBox="0 0 280 220" aria-hidden="true" focusable="false">
+            <use href="#quadra-mapa"></use>
+          </svg>
+          <div class="mapa__stats" aria-hidden="true">
+            <div class="mapa__zona">
+              <span class="mapa__rotulo">Dentro</span>
+              <strong class="mapa__valor" id="mapa-b-dentro">0/0</strong>
+            </div>
+            <div class="mapa__zona">
+              <span class="mapa__rotulo">Fora</span>
+              <strong class="mapa__valor" id="mapa-b-fora">0/0</strong>
+            </div>
+          </div>
+          <p class="rotulo-oculto" id="mapa-b-resumo">Time B: nenhum arremesso.</p>
+        </figure>
+      </div>
+    </section>
+
     <section class="feed" id="feed" aria-labelledby="titulo-feed" hidden>
       <h2 class="feed__titulo" id="titulo-feed">Últimos lances</h2>
       <div class="feed__lista" id="lista-lances" tabindex="0" aria-labelledby="titulo-feed"></div>

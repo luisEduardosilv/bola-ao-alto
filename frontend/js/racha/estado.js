@@ -21,6 +21,13 @@ export const el = {
   timeA: q('#time-a'),
   timeB: q('#time-b'),
   fimDeJogo: q('#fim-de-jogo'),
+  mapa: q('#mapa'),
+  mapaADentro: q('#mapa-a-dentro'),
+  mapaAFora: q('#mapa-a-fora'),
+  mapaBDentro: q('#mapa-b-dentro'),
+  mapaBFora: q('#mapa-b-fora'),
+  mapaAResumo: q('#mapa-a-resumo'),
+  mapaBResumo: q('#mapa-b-resumo'),
   feed: q('#feed'),
   listaLances: q('#lista-lances'),
 };

@@ -4,6 +4,7 @@ import { anunciar, el, estado, id, minimoDe } from './racha/estado.js';
 import { desenharCabecalho, desenharAcoes, desenharFimDeJogo, desenharPlacar } from './racha/cabecalho.js';
 import { desenharConvocacao, ligarConvocacao } from './racha/convocacao.js';
 import { desenharScout, ligarScout } from './racha/scout.js';
+import { desenharMapa } from './racha/mapa.js';
 import { desenharFeed } from './racha/feed.js';
 import { pararRelogio } from './racha/relogio.js';
 
@@ -20,6 +21,7 @@ function desenhar() {
   desenharFimDeJogo(ctx);
   desenharConvocacao(ctx);
   desenharScout(ctx);
+  desenharMapa(ctx);
   desenharFeed(ctx);
 }
 
