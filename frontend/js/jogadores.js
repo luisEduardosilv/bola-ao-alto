@@ -5,6 +5,7 @@ import {
 
 const el = {
   corpo: q('#corpo-tabela'),
+  tabela: q('.tabela'),
   resumo: q('#resumo-jogadores'),
   vazio: q('#estado-vazio'),
   aviso: q('#aviso'),
@@ -23,7 +24,7 @@ const el = {
   posicaoPrincipal: q('#posicao_principal'),
 };
 
-const estado = { jogadores: [], editandoId: null, coluna: 'nivel', direcao: 'desc' };
+const estado = { jogadores: [], editandoId: null, coluna: 'nivel', direcao: 'desc', carregando: true };
 
 const DESCRICAO_NIVEL = {
   1: 'Nível 1 — está começando.',
@@ -102,21 +103,36 @@ function atualizarSetas() {
 }
 
 function desenhar() {
+  if (estado.carregando) return;
+
   const jogadores = [...estado.jogadores].sort(comparar);
 
   el.corpo.replaceChildren(...jogadores.map(linha));
   el.vazio.hidden = estado.jogadores.length > 0;
   el.resumo.textContent = plural(estado.jogadores.length, 'jogador cadastrado', 'jogadores cadastrados');
   atualizarSetas();
+  el.tabela?.setAttribute('aria-busy', 'false');
+}
+
+function mostrarErroTabela(mensagem) {
+  el.corpo.replaceChildren(
+    criar('tr', {}, [
+      criar('td', { className: 'tabela__vazio', colspan: '6', textContent: mensagem }),
+    ]),
+  );
+  el.tabela?.setAttribute('aria-busy', 'false');
 }
 
 async function carregar() {
   try {
     const { jogadores } = await api.jogadores();
     estado.jogadores = jogadores;
+    estado.carregando = false;
     desenhar();
   } catch (erro) {
+    estado.carregando = false;
     el.resumo.textContent = 'Não foi possível carregar o elenco.';
+    mostrarErroTabela('Tente de novo em instantes.');
     mostrarAviso(el.aviso, erro.message, { erro: true });
   }
 }
@@ -259,7 +275,7 @@ async function salvar(evento) {
 
 el.cabecalho?.addEventListener('click', (evento) => {
   const botao = evento.target.closest('.tabela__ordem');
-  if (!botao) return;
+  if (!botao || estado.carregando) return;
 
   const coluna = botao.dataset.coluna;
 

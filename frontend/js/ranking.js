@@ -3,12 +3,13 @@ import { ORDEM_POSICAO, ROTULO_POSICAO, criar, mostrarAviso, plural, q } from '.
 
 const el = {
   corpo: q('#corpo-ranking'),
+  tabela: q('.tabela'),
   resumo: q('#resumo-ranking'),
   aviso: q('#aviso'),
   cabecalho: q('thead'),
 };
 
-const estado = { ranking: [], coluna: 'pontos', direcao: 'desc' };
+const estado = { ranking: [], coluna: 'pontos', direcao: 'desc', carregando: true };
 
 const percentual = (valor) => (valor === null ? '—' : `${valor}%`);
 
@@ -70,6 +71,8 @@ function comparar(a, b) {
 }
 
 function desenhar() {
+  if (estado.carregando) return;
+
   const jogadores = [...estado.ranking].sort(comparar);
 
   el.resumo.textContent = plural(jogadores.length, 'jogador com racha', 'jogadores com racha');
@@ -89,22 +92,35 @@ function desenhar() {
     const direcao = estado.direcao === 'asc' ? 'ascending' : 'descending';
     th.setAttribute('aria-sort', coluna === estado.coluna ? direcao : 'none');
   });
+  el.tabela?.setAttribute('aria-busy', 'false');
+}
+
+function mostrarErroTabela(mensagem) {
+  el.corpo.replaceChildren(
+    criar('tr', {}, [
+      criar('td', { className: 'tabela__vazio', colspan: '11', textContent: mensagem }),
+    ]),
+  );
+  el.tabela?.setAttribute('aria-busy', 'false');
 }
 
 async function carregar() {
   try {
     const { ranking } = await api.ranking();
     estado.ranking = ranking.filter((jogador) => jogador.rachas > 0);
+    estado.carregando = false;
     desenhar();
   } catch (erro) {
+    estado.carregando = false;
     el.resumo.textContent = 'Não foi possível carregar o ranking.';
+    mostrarErroTabela('Tente de novo em instantes.');
     mostrarAviso(el.aviso, erro.message, { erro: true });
   }
 }
 
 el.cabecalho?.addEventListener('click', (evento) => {
   const botao = evento.target.closest('.tabela__ordem');
-  if (!botao) return;
+  if (!botao || estado.carregando) return;
 
   const coluna = botao.dataset.coluna;
 

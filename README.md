@@ -63,6 +63,9 @@ Tema escuro com cores chapadas (sem gradiente) e cantos retos: vermelho (time A)
 salva. A página inicial tem um destaque para o próximo racha e uma tabela com todos os outros — em
 vez de um mural de cards.
 
+Enquanto os dados chegam, as tabelas mostram **skeleton screens** no formato das colunas, com um
+pulso discreto e sem gradiente; se a chamada falhar, o esqueleto dá lugar a uma linha de erro.
+
 ![Tema claro](docs/capturas/tema-claro.png)
 
 ## Tecnologias

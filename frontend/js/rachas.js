@@ -6,7 +6,9 @@ import {
 const el = {
   proximo: q('#proximo'),
   proximoConteudo: q('#proximo-conteudo'),
+  proximoEsqueleto: q('#proximo-esqueleto'),
   corpo: q('#corpo-rachas'),
+  tabela: q('.tabela'),
   resumo: q('#resumo-rachas'),
   vazio: q('#estado-vazio'),
   aviso: q('#aviso'),
@@ -40,6 +42,7 @@ function proximoDaLista() {
 
 function desenharProximo() {
   const racha = proximoDaLista();
+  el.proximoEsqueleto.hidden = true;
   el.proximo.hidden = !racha;
 
   if (!racha) {
@@ -116,6 +119,16 @@ function desenharLista() {
   el.corpo.replaceChildren(...estado.rachas.map(linha));
   el.vazio.hidden = estado.rachas.length > 0;
   el.resumo.textContent = plural(estado.rachas.length, 'racha cadastrado', 'rachas cadastrados');
+  el.tabela?.setAttribute('aria-busy', 'false');
+}
+
+function mostrarErroTabela(mensagem) {
+  el.corpo.replaceChildren(
+    criar('tr', {}, [
+      criar('td', { className: 'tabela__vazio', colspan: '7', textContent: mensagem }),
+    ]),
+  );
+  el.tabela?.setAttribute('aria-busy', 'false');
 }
 
 function desenhar() {
@@ -129,7 +142,9 @@ async function carregar() {
     estado.rachas = rachas;
     desenhar();
   } catch (erro) {
+    el.proximoEsqueleto.hidden = true;
     el.resumo.textContent = 'Não foi possível carregar os rachas.';
+    mostrarErroTabela('Tente de novo em instantes.');
     mostrarAviso(el.aviso, erro.message, { erro: true });
   }
 }

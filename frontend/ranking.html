@@ -50,13 +50,13 @@
     <section aria-labelledby="titulo-tabela">
       <div class="lista__cabecalho">
         <h2 id="titulo-tabela">Artilharia</h2>
-        <p class="lista__resumo" id="resumo-ranking">Carregando…</p>
+        <p class="lista__resumo" id="resumo-ranking" role="status">Carregando…</p>
       </div>
 
       <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
 
       <div class="tabela-area">
-        <table class="tabela">
+        <table class="tabela" aria-busy="true">
           <caption class="rotulo-oculto">Ranking dos jogadores</caption>
           <thead>
             <tr>
@@ -93,7 +93,86 @@
               </th>
             </tr>
           </thead>
-          <tbody id="corpo-ranking"></tbody>
+          <tbody id="corpo-ranking">
+            <tr class="tabela__esqueleto" aria-hidden="true">
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td><span class="esqueleto esqueleto--medio"></span></td>
+              <td><span class="esqueleto esqueleto--curto"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+            </tr>
+            <tr class="tabela__esqueleto" aria-hidden="true">
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td><span class="esqueleto esqueleto--medio"></span></td>
+              <td><span class="esqueleto esqueleto--curto"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+            </tr>
+            <tr class="tabela__esqueleto" aria-hidden="true">
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td><span class="esqueleto esqueleto--medio"></span></td>
+              <td><span class="esqueleto esqueleto--curto"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+            </tr>
+            <tr class="tabela__esqueleto" aria-hidden="true">
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td><span class="esqueleto esqueleto--medio"></span></td>
+              <td><span class="esqueleto esqueleto--curto"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+            </tr>
+            <tr class="tabela__esqueleto" aria-hidden="true">
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td><span class="esqueleto esqueleto--medio"></span></td>
+              <td><span class="esqueleto esqueleto--curto"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+            </tr>
+            <tr class="tabela__esqueleto" aria-hidden="true">
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td><span class="esqueleto esqueleto--medio"></span></td>
+              <td><span class="esqueleto esqueleto--curto"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+              <td class="tabela__num"><span class="esqueleto esqueleto--num"></span></td>
+            </tr>
+          </tbody>
         </table>
       </div>
     </section>
