@@ -104,10 +104,27 @@ para começar.
 | `PORT` | `3000` | porta do servidor |
 | `RACHA_DB` | `backend/data/racha.db` | caminho do banco |
 
+## Deploy
+
+Front no **Cloudflare Pages** e API no **Railway** (Docker + volume para o SQLite). O passo a
+passo, variáveis e limites do plano free estão em [DEPLOY.md](DEPLOY.md).
+
+| Item | Custo |
+| --- | --- |
+| Cloudflare Pages (front) | US$ 0 |
+| Railway Free (API + volume 0,5 GB) | US$ 0, com sono quando ocioso |
+| Railway Hobby (sempre ligado) | US$ 5/mês |
+
+Em produção, o front usa a URL da API definida em `frontend/js/config.js`; em `localhost`, ele
+continua usando `/api`.
+
 ## Estrutura
 
 ```
 bola-ao-alto/
+├── Dockerfile                # imagem da API (Railway)
+├── railway.toml              # healthcheck e restart
+├── DEPLOY.md                 # passo a passo do deploy
 ├── backend/
 │   ├── server.js             # app Express, middlewares, erros e boot
 │   ├── db/
@@ -132,6 +149,7 @@ bola-ao-alto/
 │   ├── css/estilos.css
 │   └── js/
 │       ├── api.js
+│       ├── config.js         # URL da API em produção
 │       ├── ui.js
 │       ├── topo.js           # menu mobile
 │       ├── tema.js           # alternância claro/escuro

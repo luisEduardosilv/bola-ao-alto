@@ -1,4 +1,4 @@
-const BASE = '/api';
+import { API_BASE as BASE } from './config.js';
 
 export class ErroApi extends Error {
   constructor(mensagem, { status = 0, campos = null } = {}) {
@@ -19,7 +19,7 @@ export async function requisitar(caminho, { metodo = 'GET', corpo } = {}) {
       body: corpo ? JSON.stringify(corpo) : undefined,
     });
   } catch {
-    throw new ErroApi('Não foi possível falar com o servidor. Ele está rodando?');
+    throw new ErroApi('Não foi possível falar com o servidor. Tente de novo em instantes.');
   }
 
   if (resposta.status === 204) return null;
