@@ -1124,6 +1124,7 @@ main {
 @media (max-width: 380px) {
   .menu-botao { padding: var(--esp-2) var(--esp-3); }
   .menu-botao__texto { display: none; }
+  .proximo__rotulo { font-size: 0.6rem; letter-spacing: 0.06em; }
 }
 
 @media (prefers-reduced-motion: reduce) {
