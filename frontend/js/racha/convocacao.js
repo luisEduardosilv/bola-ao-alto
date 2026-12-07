@@ -3,8 +3,8 @@ import { criar, formatarPosicoes, plural } from '../ui.js';
 import { minimoDe } from './estado.js';
 
 function linhaDisponivel(jogador) {
-  return criar('div', { className: 'convocado' }, [
-    criar('div', {}, [
+  return criar('div', { className: 'disponivel' }, [
+    criar('div', { className: 'disponivel__info' }, [
       criar('span', { className: 'convocado__numero', textContent: `#${jogador.numero}` }),
       criar('span', { className: 'convocado__nome', textContent: jogador.nome }),
       criar('span', {
@@ -72,20 +72,16 @@ export function desenharConvocacao(ctx) {
   const disponiveis = estado.jogadores.filter((jogador) => !convocadosIds.has(jogador.id));
   const minimo = minimoDe(racha.tipo);
 
-  el.textoConvocacao.textContent = `Mínimo de ${minimo} para ${racha.tipo}. Clique para convocar.`;
+  el.blocoDisponiveis.hidden = disponiveis.length === 0;
+  el.textoConvocacao.textContent = `Mínimo de ${minimo} para ${racha.tipo}.`;
   el.textoConvocados.textContent =
     racha.convocados.length < minimo
       ? `${racha.convocados.length} de ${minimo} convocados`
       : plural(racha.convocados.length, 'convocado', 'convocados');
 
-  const rolagemDisponiveis = el.listaDisponiveis.scrollTop;
   const rolagemConvocados = el.listaConvocados.scrollTop;
 
-  el.listaDisponiveis.replaceChildren(
-    ...(disponiveis.length
-      ? disponiveis.map(linhaDisponivel)
-      : [criar('p', { className: 'painel__texto', textContent: 'Todo mundo já foi convocado.' })]),
-  );
+  el.listaDisponiveis.replaceChildren(...disponiveis.map(linhaDisponivel));
 
   el.listaConvocados.replaceChildren(
     ...(racha.convocados.length
@@ -93,7 +89,6 @@ export function desenharConvocacao(ctx) {
       : [criar('p', { className: 'painel__texto', textContent: 'Ninguém convocado ainda.' })]),
   );
 
-  el.listaDisponiveis.scrollTop = rolagemDisponiveis;
   el.listaConvocados.scrollTop = rolagemConvocados;
 
   if (racha.convocados.some((jogador) => jogador.equipe)) {

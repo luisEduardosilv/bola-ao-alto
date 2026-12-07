@@ -68,16 +68,20 @@
       </div>
     </section>
 
-    <section class="convocacao" id="convocacao" aria-labelledby="titulo-convocacao" hidden>
-      <div class="convocacao__coluna">
-        <h2 class="painel__titulo" id="titulo-convocacao">Convocar</h2>
-        <p class="painel__texto" id="texto-convocacao">Escolha quem vai jogar.</p>
-        <div class="lista-convocados" id="lista-disponiveis" tabindex="0" aria-labelledby="titulo-convocacao"></div>
+    <section class="convocacao" id="convocacao" aria-label="Convocação" hidden>
+      <div class="convocacao__disponiveis" id="bloco-disponiveis">
+        <div class="convocacao__cabecalho">
+          <h2 class="painel__titulo" id="titulo-convocacao">Convocar</h2>
+          <p class="painel__texto" id="texto-convocacao">Mínimo de 6 para 3x3.</p>
+        </div>
+        <div class="faixa-disponiveis" id="lista-disponiveis" role="group" aria-labelledby="titulo-convocacao"></div>
       </div>
 
-      <div class="convocacao__coluna">
-        <h2 class="painel__titulo">Convocados</h2>
-        <p class="painel__texto" id="texto-convocados">Ninguém ainda.</p>
+      <div class="convocacao__convocados">
+        <div class="convocacao__cabecalho">
+          <h2 class="painel__titulo">Convocados</h2>
+          <p class="painel__texto" id="texto-convocados">Ninguém ainda.</p>
+        </div>
         <div class="lista-convocados" id="lista-convocados" tabindex="0" aria-label="Jogadores convocados"></div>
       </div>
 

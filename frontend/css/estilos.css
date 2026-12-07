@@ -725,25 +725,46 @@ main {
 .feed__hora { color: var(--tinta-3); font-variant-numeric: tabular-nums; font-size: 0.78rem; }
 
 .convocacao {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  flex-direction: column;
   margin-bottom: var(--esp-5);
   background: var(--superficie);
   border: 1px solid var(--linha);
 }
-.convocacao__coluna {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
+.convocacao__disponiveis {
   padding: var(--esp-4) var(--esp-5);
+  border-bottom: 1px solid var(--linha);
 }
-.convocacao__coluna + .convocacao__coluna { border-left: 1px solid var(--linha); }
-.painel__titulo { font-size: 0.95rem; font-weight: 800; margin-bottom: 0.2rem; }
-.painel__texto { font-size: 0.84rem; color: var(--tinta-3); margin-bottom: var(--esp-3); }
+.convocacao__convocados { padding: var(--esp-4) var(--esp-5); }
+.convocacao__cabecalho {
+  display: flex;
+  align-items: baseline;
+  gap: var(--esp-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--esp-3);
+}
+.convocacao__cabecalho .painel__texto { margin-bottom: 0; }
+.painel__titulo { font-size: 1.1rem; font-weight: 700; margin-bottom: 0; }
+.painel__texto { font-size: 0.84rem; color: var(--tinta-3); margin-bottom: 0; }
+
+.faixa-disponiveis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: var(--esp-2);
+}
+.disponivel {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--esp-3);
+  min-width: 0;
+  padding: var(--esp-2) var(--esp-3);
+  border: 1px solid var(--linha);
+  background: transparent;
+}
+.disponivel__info { min-width: 0; }
+.disponivel .botao--pequeno { flex: none; }
 
 .lista-convocados {
   display: flex; flex-direction: column; gap: 0.2rem;
-  height: 18rem;
+  max-height: 18rem;
   overflow-y: auto;
   scrollbar-gutter: stable;
   padding-right: 0.4rem;
@@ -789,7 +810,6 @@ main {
 .time-escolha__botao--ativo.time-escolha__botao--b { background: var(--azul); color: #fff; }
 
 .sorteio-resultado {
-  grid-column: 1 / -1;
   display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--esp-1) var(--esp-4);
   padding: var(--esp-3) var(--esp-4);
   border-top: 1px solid var(--linha);
@@ -892,9 +912,6 @@ main {
 
 @media (max-width: 900px) {
   .scout { grid-template-columns: 1fr; }
-  .convocacao { grid-template-columns: 1fr; }
-  .convocacao__coluna + .convocacao__coluna { border-left: 0; border-top: 1px solid var(--linha); }
-  .lista-convocados { height: auto; max-height: 18rem; }
 }
 
 @media (max-width: 760px) {
@@ -920,6 +937,14 @@ main {
   .lista__cabecalho { flex-direction: column; align-items: flex-start; }
   .convocado { flex-wrap: wrap; }
   .convocado__info { flex-basis: 100%; }
+  .faixa-disponiveis { grid-template-columns: 1fr; }
+  .disponivel { width: 100%; }
+  .lista-convocados {
+    max-height: none;
+    overflow-y: visible;
+    scrollbar-gutter: auto;
+    padding-right: 0;
+  }
 
   .tabela thead { display: none; }
   .tabela, .tabela tbody, .tabela tr, .tabela td { display: block; width: 100%; }

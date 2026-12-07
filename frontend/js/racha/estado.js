@@ -11,6 +11,7 @@ export const el = {
   pontosA: q('#pontos-a'),
   pontosB: q('#pontos-b'),
   convocacao: q('#convocacao'),
+  blocoDisponiveis: q('#bloco-disponiveis'),
   textoConvocacao: q('#texto-convocacao'),
   textoConvocados: q('#texto-convocados'),
   listaDisponiveis: q('#lista-disponiveis'),
