@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ranking — Bola ao Alto</title>
+  <meta name="theme-color" content="#040405">
+  <script>
+    if (localStorage.getItem('tema') === 'claro') {
+      document.documentElement.dataset.tema = 'claro';
+      document.querySelector('meta[name="theme-color"]').content = '#f3f1ec';
+    }
+  </script>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="topo__interno">
+      <a class="marca" href="index.html" aria-label="Bola ao Alto, página inicial">
+        <span class="marca__bola" aria-hidden="true"></span>
+        <span class="marca__nome">bola ao alto</span>
+      </a>
+
+      <button class="menu-botao" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-principal">
+        <span class="menu-botao__risco" aria-hidden="true"></span>
+        <span class="menu-botao__texto">Menu</span>
+      </button>
+
+      <nav class="menu" id="menu-principal" aria-label="Navegação principal">
+        <ul class="menu__lista">
+          <li><a class="menu__link" href="index.html">Rachas</a></li>
+          <li><a class="menu__link" href="jogadores.html">Jogadores</a></li>
+          <li><a class="menu__link" href="ranking.html" aria-current="page">Ranking</a></li>
+        </ul>
+      </nav>
+
+      <button class="tema-botao" type="button" id="botao-tema" aria-label="Ativar tema claro">
+        <span class="tema-botao__icone" aria-hidden="true">☀</span>
+        <span class="tema-botao__texto">Tema claro</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <h1 class="rotulo-oculto">Ranking</h1>
+
+    <section aria-labelledby="titulo-tabela">
+      <div class="lista__cabecalho">
+        <h2 id="titulo-tabela">Artilharia</h2>
+        <p class="lista__resumo" id="resumo-ranking">Carregando…</p>
+      </div>
+
+      <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+
+      <div class="tabela-area">
+        <table class="tabela">
+          <caption class="rotulo-oculto">Ranking dos jogadores</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="tabela__num">#</th>
+              <th scope="col" aria-sort="none">
+                <button class="tabela__ordem" type="button" data-coluna="nome">Jogador<span class="tabela__seta" aria-hidden="true"></span></button>
+              </th>
+              <th scope="col" aria-sort="none">
+                <button class="tabela__ordem" type="button" data-coluna="posicao">Posição<span class="tabela__seta" aria-hidden="true"></span></button>
+              </th>
+              <th scope="col" class="tabela__num" aria-sort="none">
+                <button class="tabela__ordem" type="button" data-coluna="rachas">Rachas<span class="tabela__seta" aria-hidden="true"></span></button>
+              </th>
+              <th scope="col" class="tabela__num" aria-sort="descending">
+                <button class="tabela__ordem" type="button" data-coluna="pontos">Pontos<span class="tabela__seta" aria-hidden="true"></span></button>
+              </th>
+              <th scope="col" class="tabela__num" aria-sort="none">
+                <button class="tabela__ordem" type="button" data-coluna="assistencias">Assist.<span class="tabela__seta" aria-hidden="true"></span></button>
+              </th>
+              <th scope="col" class="tabela__num" aria-sort="none">
+                <button class="tabela__ordem" type="button" data-coluna="tocos">Tocos<span class="tabela__seta" aria-hidden="true"></span></button>
+              </th>
+              <th scope="col" class="tabela__num" aria-sort="none">
+                <button class="tabela__ordem" type="button" data-coluna="arremessos">FGA<span class="tabela__seta" aria-hidden="true"></span></button>
+              </th>
+              <th scope="col" class="tabela__num" aria-sort="none">
+                <button class="tabela__ordem" type="button" data-coluna="arremessos_fora">3FGA<span class="tabela__seta" aria-hidden="true"></span></button>
+              </th>
+              <th scope="col" class="tabela__num" aria-sort="none">
+                <button class="tabela__ordem" type="button" data-coluna="aproveitamento">FG%<span class="tabela__seta" aria-hidden="true"></span></button>
+              </th>
+              <th scope="col" class="tabela__num" aria-sort="none">
+                <button class="tabela__ordem" type="button" data-coluna="aproveitamento_fora">3FG%<span class="tabela__seta" aria-hidden="true"></span></button>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="corpo-ranking"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p class="rodape__marca">bola ao alto</p>
+    <p class="rodape__texto">© 2026 Luis Eduardo.</p>
+  </footer>
+
+  <script type="module" src="js/topo.js"></script>
+  <script type="module" src="js/tema.js"></script>
+  <script type="module" src="js/ranking.js"></script>
+</body>
+</html>

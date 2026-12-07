@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Pelada">
+  <rect width="64" height="64" rx="14" fill="#1b1813"/>
+  <circle cx="32" cy="32" r="18" fill="#e4572e"/>
+  <path d="M32 14c6 6 6 30 0 36M14 32c6-6 30-6 36 0" stroke="#1b1813" stroke-width="3" fill="none"/>
+  <path d="M20 20c8 4 16 4 24 0M20 44c8-4 16-4 24 0" stroke="#1b1813" stroke-width="3" fill="none"/>
+</svg>

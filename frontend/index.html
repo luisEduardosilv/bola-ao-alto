@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bola ao Alto — organize o racha e faça o scout</title>
+  <meta name="description" content="Crie o racha, convoque a galera, monte os times e anote cada cesto, assistência e toco.">
+  <meta name="theme-color" content="#040405">
+  <script>
+    if (localStorage.getItem('tema') === 'claro') {
+      document.documentElement.dataset.tema = 'claro';
+      document.querySelector('meta[name="theme-color"]').content = '#f3f1ec';
+    }
+  </script>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="topo__interno">
+      <a class="marca" href="index.html" aria-label="Bola ao Alto, página inicial">
+        <span class="marca__bola" aria-hidden="true"></span>
+        <span class="marca__nome">bola ao alto</span>
+      </a>
+
+      <button class="menu-botao" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-principal">
+        <span class="menu-botao__risco" aria-hidden="true"></span>
+        <span class="menu-botao__texto">Menu</span>
+      </button>
+
+      <nav class="menu" id="menu-principal" aria-label="Navegação principal">
+        <ul class="menu__lista">
+          <li><a class="menu__link" href="index.html" aria-current="page">Rachas</a></li>
+          <li><a class="menu__link" href="jogadores.html">Jogadores</a></li>
+          <li><a class="menu__link" href="ranking.html">Ranking</a></li>
+        </ul>
+      </nav>
+
+      <button class="tema-botao" type="button" id="botao-tema" aria-label="Ativar tema claro">
+        <span class="tema-botao__icone" aria-hidden="true">☀</span>
+        <span class="tema-botao__texto">Tema claro</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <h1 class="rotulo-oculto">Rachas</h1>
+
+    <section class="proximo" id="proximo" aria-labelledby="titulo-proximo" hidden>
+      <p class="olho" id="titulo-proximo">Próximo racha</p>
+      <div id="proximo-conteudo"></div>
+    </section>
+
+    <section aria-labelledby="titulo-lista">
+      <div class="lista__cabecalho">
+        <div>
+          <h2 id="titulo-lista">Todos os rachas</h2>
+          <p class="lista__resumo" id="resumo-rachas">Carregando…</p>
+        </div>
+        <button class="botao botao--principal" type="button" id="botao-nova-racha">
+          <span aria-hidden="true">+</span> Novo racha
+        </button>
+      </div>
+
+      <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+
+      <div class="tabela-area">
+        <table class="tabela">
+          <caption class="rotulo-oculto">Rachas cadastrados</caption>
+          <thead>
+            <tr>
+              <th scope="col">Data</th>
+              <th scope="col">Local</th>
+              <th scope="col">Formato</th>
+              <th scope="col">Status</th>
+              <th scope="col" class="tabela__num">Convocados</th>
+              <th scope="col" class="tabela__num">Pontos</th>
+              <th scope="col" class="tabela__num">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="corpo-rachas"></tbody>
+        </table>
+      </div>
+
+      <div class="estado-vazio" id="estado-vazio" hidden>
+        <p class="estado-vazio__titulo">Nenhum racha marcado.</p>
+        <p class="estado-vazio__texto">Comece cadastrando os jogadores e crie o primeiro racha.</p>
+        <button class="botao botao--principal" type="button" id="botao-vazio-racha">Criar racha</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p class="rodape__marca">bola ao alto</p>
+    <p class="rodape__texto">© 2026 Luis Eduardo.</p>
+  </footer>
+
+  <dialog class="dialogo" id="dialogo-racha" aria-labelledby="titulo-dialogo">
+    <form class="dialogo__form" id="form-racha" novalidate>
+      <header class="dialogo__cabecalho">
+        <h2 id="titulo-dialogo">Novo racha</h2>
+        <button class="botao-fechar" type="button" id="botao-fechar" aria-label="Fechar">✕</button>
+      </header>
+
+      <div class="dialogo__corpo">
+        <p class="aviso" id="aviso-form" role="status" aria-live="polite"></p>
+
+        <div class="campo-duplo">
+          <div class="campo">
+            <label class="campo__rotulo" for="data">Data</label>
+            <input class="campo__entrada" type="date" id="data" name="data" required>
+            <p class="campo__erro" id="erro-data" hidden></p>
+          </div>
+          <div class="campo">
+            <label class="campo__rotulo" for="hora">Hora</label>
+            <input class="campo__entrada" type="time" id="hora" name="hora">
+            <p class="campo__erro" id="erro-hora" hidden></p>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label class="campo__rotulo" for="local">Local</label>
+          <input class="campo__entrada" type="text" id="local" name="local"
+                 placeholder="ex.: Quadra do Sesi" maxlength="80" required>
+          <p class="campo__erro" id="erro-local" hidden></p>
+        </div>
+
+        <fieldset class="campo campo--grupo">
+          <legend class="campo__rotulo">Formato</legend>
+          <div class="segmentado segmentado--largo">
+            <label class="segmentado__opcao">
+              <input type="radio" name="tipo" value="5x5" checked>
+              <span><strong>5x5</strong><small>quadra inteira</small></span>
+            </label>
+            <label class="segmentado__opcao">
+              <input type="radio" name="tipo" value="3x3">
+              <span><strong>3x3</strong><small>meia quadra</small></span>
+            </label>
+          </div>
+          <p class="campo__ajuda">No 3x3, cesto de fora do arco vale 2 e de dentro vale 1.</p>
+          <p class="campo__erro" id="erro-tipo" hidden></p>
+        </fieldset>
+
+        <div class="campo-duplo">
+          <div class="campo">
+            <label class="campo__rotulo" for="limite_pontos">Limite de pontos</label>
+            <input class="campo__entrada" type="number" id="limite_pontos" name="limite_pontos"
+                   min="1" max="200" inputmode="numeric" placeholder="sem limite">
+            <p class="campo__erro" id="erro-limite_pontos" hidden></p>
+          </div>
+          <div class="campo">
+            <label class="campo__rotulo" for="limite_minutos">Limite de tempo (min)</label>
+            <input class="campo__entrada" type="number" id="limite_minutos" name="limite_minutos"
+                   min="1" max="120" inputmode="numeric" placeholder="sem limite">
+            <p class="campo__erro" id="erro-limite_minutos" hidden></p>
+          </div>
+        </div>
+        <p class="campo__ajuda">Vale o que chegar primeiro.</p>
+      </div>
+
+      <footer class="dialogo__rodape">
+        <button class="botao botao--contorno" type="button" id="botao-cancelar">Cancelar</button>
+        <button class="botao botao--principal" type="submit" id="botao-salvar">Criar racha</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/topo.js"></script>
+  <script type="module" src="js/tema.js"></script>
+  <script type="module" src="js/rachas.js"></script>
+</body>
+</html>

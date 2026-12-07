@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jogadores — Bola ao Alto</title>
+  <meta name="theme-color" content="#040405">
+  <script>
+    if (localStorage.getItem('tema') === 'claro') {
+      document.documentElement.dataset.tema = 'claro';
+      document.querySelector('meta[name="theme-color"]').content = '#f3f1ec';
+    }
+  </script>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="topo__interno">
+      <a class="marca" href="index.html" aria-label="Bola ao Alto, página inicial">
+        <span class="marca__bola" aria-hidden="true"></span>
+        <span class="marca__nome">bola ao alto</span>
+      </a>
+
+      <button class="menu-botao" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-principal">
+        <span class="menu-botao__risco" aria-hidden="true"></span>
+        <span class="menu-botao__texto">Menu</span>
+      </button>
+
+      <nav class="menu" id="menu-principal" aria-label="Navegação principal">
+        <ul class="menu__lista">
+          <li><a class="menu__link" href="index.html">Rachas</a></li>
+          <li><a class="menu__link" href="jogadores.html" aria-current="page">Jogadores</a></li>
+          <li><a class="menu__link" href="ranking.html">Ranking</a></li>
+        </ul>
+      </nav>
+
+      <button class="tema-botao" type="button" id="botao-tema" aria-label="Ativar tema claro">
+        <span class="tema-botao__icone" aria-hidden="true">☀</span>
+        <span class="tema-botao__texto">Tema claro</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <h1 class="rotulo-oculto">Jogadores</h1>
+
+    <section aria-labelledby="titulo-lista">
+      <div class="lista__cabecalho">
+        <div>
+          <h2 id="titulo-lista">Elenco</h2>
+          <p class="lista__resumo" id="resumo-jogadores">Carregando…</p>
+        </div>
+        <button class="botao botao--principal" type="button" id="botao-novo">
+          <span aria-hidden="true">+</span> Novo jogador
+        </button>
+      </div>
+
+      <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+
+      <div class="tabela-area">
+        <table class="tabela">
+          <caption class="rotulo-oculto">Jogadores cadastrados</caption>
+          <thead>
+            <tr>
+              <th scope="col" aria-sort="none">
+                <button class="tabela__ordem" type="button" data-coluna="nome">Jogador<span class="tabela__seta" aria-hidden="true"></span></button>
+              </th>
+              <th scope="col" class="tabela__num" aria-sort="none">
+                <button class="tabela__ordem" type="button" data-coluna="numero">Nº<span class="tabela__seta" aria-hidden="true"></span></button>
+              </th>
+              <th scope="col" aria-sort="descending">
+                <button class="tabela__ordem" type="button" data-coluna="nivel">Nível<span class="tabela__seta" aria-hidden="true"></span></button>
+              </th>
+              <th scope="col" aria-sort="none">
+                <button class="tabela__ordem" type="button" data-coluna="posicoes">Posições<span class="tabela__seta" aria-hidden="true"></span></button>
+              </th>
+              <th scope="col" class="tabela__num" aria-sort="none">
+                <button class="tabela__ordem" type="button" data-coluna="rachas">Rachas<span class="tabela__seta" aria-hidden="true"></span></button>
+              </th>
+              <th scope="col" class="tabela__num">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="corpo-tabela"></tbody>
+        </table>
+      </div>
+
+      <div class="estado-vazio" id="estado-vazio" hidden>
+        <p class="estado-vazio__titulo">Nenhum jogador cadastrado.</p>
+        <p class="estado-vazio__texto">Cadastre a galera para começar a montar os rachas.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p class="rodape__marca">bola ao alto</p>
+    <p class="rodape__texto">© 2026 Luis Eduardo.</p>
+  </footer>
+
+  <dialog class="dialogo" id="dialogo-jogador" aria-labelledby="titulo-dialogo">
+    <form class="dialogo__form" id="form-jogador" novalidate>
+      <header class="dialogo__cabecalho">
+        <h2 id="titulo-dialogo">Novo jogador</h2>
+        <button class="botao-fechar" type="button" id="botao-fechar" aria-label="Fechar">✕</button>
+      </header>
+
+      <div class="dialogo__corpo">
+        <p class="aviso" id="aviso-form" role="status" aria-live="polite"></p>
+
+        <div class="campo-duplo campo-duplo--nome">
+          <div class="campo">
+            <label class="campo__rotulo" for="nome">Nome</label>
+            <input class="campo__entrada" type="text" id="nome" name="nome" maxlength="60" required>
+            <p class="campo__erro" id="erro-nome" hidden></p>
+          </div>
+
+          <div class="campo">
+            <label class="campo__rotulo" for="numero">Número</label>
+            <input class="campo__entrada" type="number" id="numero" name="numero"
+                   min="0" max="99" inputmode="numeric" placeholder="0 a 99" required>
+            <p class="campo__erro" id="erro-numero" hidden></p>
+          </div>
+        </div>
+
+        <fieldset class="campo campo--grupo" id="nivel">
+          <legend class="campo__rotulo">Nível</legend>
+          <div class="segmentado segmentado--niveis" id="niveis" data-nivel="3">
+            <label class="segmentado__opcao"><input type="radio" name="nivel" value="1"><span>1</span></label>
+            <label class="segmentado__opcao"><input type="radio" name="nivel" value="2"><span>2</span></label>
+            <label class="segmentado__opcao"><input type="radio" name="nivel" value="3" checked><span>3</span></label>
+            <label class="segmentado__opcao"><input type="radio" name="nivel" value="4"><span>4</span></label>
+            <label class="segmentado__opcao"><input type="radio" name="nivel" value="5"><span>5</span></label>
+          </div>
+          <p class="campo__ajuda" id="ajuda-nivel">Nível 3 — joga bem, mas não decide todo jogo.</p>
+          <p class="campo__erro" id="erro-nivel" hidden></p>
+        </fieldset>
+
+        <fieldset class="campo campo--grupo">
+          <legend class="campo__rotulo">Posições</legend>
+          <div class="caixas">
+            <label class="caixa"><input type="checkbox" name="posicoes" value="armador"> <span>Armador</span></label>
+            <label class="caixa"><input type="checkbox" name="posicoes" value="ala-armador"> <span>Ala-armador</span></label>
+            <label class="caixa"><input type="checkbox" name="posicoes" value="ala"> <span>Ala</span></label>
+            <label class="caixa"><input type="checkbox" name="posicoes" value="ala-pivo"> <span>Ala-pivô</span></label>
+            <label class="caixa"><input type="checkbox" name="posicoes" value="pivo"> <span>Pivô</span></label>
+          </div>
+
+          <div class="campo" id="campo-principal" hidden>
+            <label class="campo__rotulo" for="posicao_principal">Posição principal</label>
+            <select class="campo__entrada" id="posicao_principal" name="posicao_principal"></select>
+          </div>
+
+          <p class="campo__erro" id="erro-posicoes" hidden></p>
+        </fieldset>
+      </div>
+
+      <footer class="dialogo__rodape">
+        <button class="botao botao--contorno" type="button" id="botao-cancelar">Cancelar</button>
+        <button class="botao botao--principal" type="submit" id="botao-salvar">Salvar jogador</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/topo.js"></script>
+  <script type="module" src="js/tema.js"></script>
+  <script type="module" src="js/jogadores.js"></script>
+</body>
+</html>

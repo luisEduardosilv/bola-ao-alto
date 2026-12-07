@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página não encontrada — Bola ao Alto</title>
+  <meta name="theme-color" content="#040405">
+  <script>
+    if (localStorage.getItem('tema') === 'claro') {
+      document.documentElement.dataset.tema = 'claro';
+      document.querySelector('meta[name="theme-color"]').content = '#f3f1ec';
+    }
+  </script>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo__interno">
+      <a class="marca" href="index.html" aria-label="Bola ao Alto, página inicial">
+        <span class="marca__bola" aria-hidden="true"></span>
+        <span class="marca__nome">bola ao alto</span>
+      </a>
+
+      <button class="tema-botao" type="button" id="botao-tema" aria-label="Ativar tema claro">
+        <span class="tema-botao__icone" aria-hidden="true">☀</span>
+        <span class="tema-botao__texto">Tema claro</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo" class="pagina-404">
+    <p class="olho">Erro 404</p>
+    <h1>Bola fora.</h1>
+    <p class="linha-fina">A página que você procurou não existe. Volte para a lista de rachas.</p>
+    <p class="pagina-404__acao"><a class="botao botao--principal" href="index.html">Voltar para o início</a></p>
+  </main>
+
+  <footer class="rodape">
+    <p class="rodape__marca">bola ao alto</p>
+    <p class="rodape__texto">© 2026 Luis Eduardo.</p>
+  </footer>
+
+  <script type="module" src="js/tema.js"></script>
+</body>
+</html>

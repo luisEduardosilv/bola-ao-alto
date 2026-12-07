@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bola ao Alto — times e scout</title>
+  <meta name="theme-color" content="#040405">
+  <script>
+    if (localStorage.getItem('tema') === 'claro') {
+      document.documentElement.dataset.tema = 'claro';
+      document.querySelector('meta[name="theme-color"]').content = '#f3f1ec';
+    }
+  </script>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="topo__interno">
+      <a class="marca" href="index.html" aria-label="Bola ao Alto, página inicial">
+        <span class="marca__bola" aria-hidden="true"></span>
+        <span class="marca__nome">bola ao alto</span>
+      </a>
+
+      <button class="menu-botao" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-principal">
+        <span class="menu-botao__risco" aria-hidden="true"></span>
+        <span class="menu-botao__texto">Menu</span>
+      </button>
+
+      <nav class="menu" id="menu-principal" aria-label="Navegação principal">
+        <ul class="menu__lista">
+          <li><a class="menu__link" href="index.html">Rachas</a></li>
+          <li><a class="menu__link" href="jogadores.html">Jogadores</a></li>
+          <li><a class="menu__link" href="ranking.html">Ranking</a></li>
+        </ul>
+      </nav>
+
+      <button class="tema-botao" type="button" id="botao-tema" aria-label="Ativar tema claro">
+        <span class="tema-botao__icone" aria-hidden="true">☀</span>
+        <span class="tema-botao__texto">Tema claro</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+
+    <section class="cabecalho-jogo" aria-labelledby="titulo-racha">
+      <div>
+        <p class="olho" id="olho-racha">Racha</p>
+        <h1 id="titulo-racha">Carregando…</h1>
+        <div class="cabecalho-jogo__meta" id="meta-racha"></div>
+      </div>
+      <div class="cabecalho-jogo__acoes" id="acoes-racha"></div>
+    </section>
+
+    <section class="placar" id="placar" aria-label="Placar" hidden>
+      <div class="placar__time">
+        <span class="placar__rotulo">Time A</span>
+        <span class="placar__pontos" id="pontos-a">0</span>
+      </div>
+      <div class="placar__x" aria-hidden="true">×</div>
+      <div class="placar__time placar__time--b">
+        <span class="placar__rotulo">Time B</span>
+        <span class="placar__pontos" id="pontos-b">0</span>
+      </div>
+    </section>
+
+    <section class="convocacao" id="convocacao" aria-labelledby="titulo-convocacao" hidden>
+      <div class="convocacao__coluna">
+        <h2 class="painel__titulo" id="titulo-convocacao">Convocar</h2>
+        <p class="painel__texto" id="texto-convocacao">Escolha quem vai jogar.</p>
+        <div class="lista-convocados" id="lista-disponiveis" tabindex="0" aria-labelledby="titulo-convocacao"></div>
+      </div>
+
+      <div class="convocacao__coluna">
+        <h2 class="painel__titulo">Convocados</h2>
+        <p class="painel__texto" id="texto-convocados">Ninguém ainda.</p>
+        <div class="lista-convocados" id="lista-convocados" tabindex="0" aria-label="Jogadores convocados"></div>
+      </div>
+
+      <div class="sorteio-resultado" id="sorteio-resultado"></div>
+    </section>
+
+    <section class="fim-de-jogo" id="fim-de-jogo" aria-live="polite" hidden></section>
+
+    <section class="scout" id="scout" aria-labelledby="titulo-scout" hidden>
+      <h2 class="rotulo-oculto" id="titulo-scout">Scout do jogo</h2>
+      <div class="time time--a" id="time-a"></div>
+      <div class="time time--b" id="time-b"></div>
+    </section>
+
+    <section class="feed" id="feed" aria-labelledby="titulo-feed" hidden>
+      <h2 class="feed__titulo" id="titulo-feed">Últimos lances</h2>
+      <div class="feed__lista" id="lista-lances" tabindex="0" aria-labelledby="titulo-feed"></div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p class="rodape__marca">bola ao alto</p>
+    <p class="rodape__texto">© 2026 Luis Eduardo.</p>
+  </footer>
+
+  <script type="module" src="js/topo.js"></script>
+  <script type="module" src="js/tema.js"></script>
+  <script type="module" src="js/racha.js"></script>
+</body>
+</html>
