@@ -504,13 +504,26 @@ main {
 .lista__resumo { font-size: 0.84rem; color: var(--tinta-3); }
 
 .estado-vazio {
+  position: relative;
+  overflow: hidden;
   display: flex; flex-direction: column; gap: var(--esp-3); align-items: flex-start;
   padding: var(--esp-6) var(--esp-5);
-  border: 1px dashed var(--linha-forte);
   background: var(--superficie);
 }
-.estado-vazio__titulo { font-size: 1.05rem; font-weight: 800; }
-.estado-vazio__texto { font-size: 0.88rem; color: var(--tinta-2); max-width: 46ch; }
+.estado-vazio__titulo { position: relative; z-index: 1; font-size: 1.05rem; font-weight: 800; }
+.estado-vazio__texto { position: relative; z-index: 1; font-size: 0.88rem; color: var(--tinta-2); max-width: 46ch; }
+.estado-vazio .botao { position: relative; z-index: 1; }
+.estado-vazio__quadra {
+  position: absolute;
+  right: var(--esp-6);
+  top: 50%;
+  width: min(240px, 32%);
+  height: auto;
+  transform: translateY(-50%);
+  color: var(--linha-forte);
+  opacity: 0.55;
+  pointer-events: none;
+}
 
 .cabecalho-jogo {
   display: flex;
@@ -880,6 +893,7 @@ main {
   .tabela td:first-child { padding-top: var(--esp-3); }
   .tabela td:first-child::before, .tabela td:last-child::before { display: none; }
   .tabela__esqueleto td { height: auto; padding: var(--esp-2) var(--esp-4); }
+  .estado-vazio__quadra { display: none; }
   .tema-botao { padding: var(--esp-2); }
   .tema-botao__texto { display: none; }
 }
