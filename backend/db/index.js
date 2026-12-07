@@ -18,7 +18,7 @@ const normalizar = (valor) => {
 export function abrir() {
   if (conexao) return conexao;
 
-  fs.mkdirSync(PASTA_DADOS, { recursive: true });
+  fs.mkdirSync(path.dirname(ARQUIVO_BANCO), { recursive: true });
   conexao = new DatabaseSync(ARQUIVO_BANCO);
   conexao.exec('PRAGMA foreign_keys = ON;');
   conexao.exec(fs.readFileSync(path.join(PASTA_ATUAL, 'schema.sql'), 'utf8'));
