@@ -1,5 +1,7 @@
 # Bola ao Alto
 
+[![Demo](https://img.shields.io/badge/demo-online-2ea44f)](https://bola-ao-alto.luiseduardosilva799.workers.dev/)
+[![API](https://img.shields.io/badge/API-Railway-0B0D0E?logo=railway&logoColor=white)](https://bola-ao-alto-production.up.railway.app/api/saude)
 [![Node.js](https://img.shields.io/badge/Node.js-22.13%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 ![Express](https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-node%3Asqlite-003B57?logo=sqlite&logoColor=white)
@@ -108,6 +110,9 @@ para começar.
 
 Front no **Cloudflare Pages** e API no **Railway** (Docker + volume para o SQLite). O passo a
 passo, variáveis e limites do plano free estão em [DEPLOY.md](DEPLOY.md).
+
+- **Demo:** <https://bola-ao-alto.luiseduardosilva799.workers.dev/>
+- **API:** <https://bola-ao-alto-production.up.railway.app/api/saude>
 
 | Item | Custo |
 | --- | --- |
